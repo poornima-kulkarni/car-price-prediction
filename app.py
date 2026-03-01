@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import pickle
+import joblib
 import os
 
 # ── Page config ──────────────────────────────────────────────────────────────
@@ -59,8 +59,7 @@ MODEL_PATH = "car_price_model.pkl"
 @st.cache_resource
 def load_model():
     if os.path.exists(MODEL_PATH):
-        with open(MODEL_PATH, "rb") as f:
-            return pickle.load(f)
+        return joblib.load(MODEL_PATH)
     return None
 
 model = load_model()
@@ -69,7 +68,7 @@ if model is None:
     st.info(
         "⚠️ **Model file not found.**  \n"
         "Export your trained model from the notebook with:  \n"
-        "```python\nimport pickle\nwith open('car_price_model.pkl', 'wb') as f:\n    pickle.dump(best_model, f)\n```\n"
+        "```python\nimport joblib\njoblib.dump(best_model, 'car_price_model.pkl')\n```\n"
         "Then place `car_price_model.pkl` in the same directory as this app.  \n\n"
         "You can still explore the UI below.",
         icon="ℹ️",
